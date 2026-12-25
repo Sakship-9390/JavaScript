@@ -1,0 +1,21 @@
+<html lang="en">
+    <head>
+    </head>
+    <body>
+        <h1>Technologies</h1>
+        <ul id="list"></ul>
+        <script>
+            let technologies = ["HTML","CSS","Bootstrap","Javascript"];
+            technologies.push("Node.js");
+            technologies.pop("CSS");
+            let list = document.getElementById("list");
+            for(let i=0; i< technologies.length; i++)
+            {
+                let item = document.createElement("li");
+                item.textContent = technologies[i];
+                list.appendChild(item);
+            }
+            
+        </script>
+    </body>
+</html>

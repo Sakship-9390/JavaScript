@@ -1,0 +1,20 @@
+<html lang="en">
+    <body>
+        <h1>Courses</h1>
+        <p class="course">HTML</p>
+        <p class="course">CSS</p>
+        <p class="course">Javascript</p>
+        <button onclick="highlightCourses()">Highlight</button>
+        <script>
+            function highlightCourses() 
+            {
+              let courses = document.getElementsByClassName("course");
+              for (let i =0; i< courses.length; i++) 
+              {
+                courses[i].style.backgroundColor = "lightyellow";
+                courses[i].style.fontWeight ="bold";
+              }
+            }
+        </script>
+    </body>
+</html>

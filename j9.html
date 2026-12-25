@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>getElementByTagName</title>
+</head>
+
+<body>
+
+    <h1>KLE TECH</h1>
+    <h2>Computer Science</h2>
+    <p>School of Computer Science</p>
+    <p>Web Technologies Laboratory</p>
+
+    <button onclick="highlightPage()">Try It</button>
+
+    <script>
+        function highlightPage() {
+
+            // Get all h1 elements
+            let headings = document.getElementsByTagName("h1");
+
+            for (let i = 0; i < headings.length; i++) {
+                headings[i].style.backgroundColor = "magenta";
+                headings[i].style.color = "white";
+            }
+
+            // Get all p elements
+            let paragraphs = document.getElementsByTagName("p");
+
+            for (let i = 0; i < paragraphs.length; i++) {
+                paragraphs[i].style.backgroundColor = "blue";
+                paragraphs[i].style.color = "white";
+            }
+        }
+    </script>
+
+</body>
+</html>

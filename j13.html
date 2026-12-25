@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { width: 60%; margin: auto; font-family: Arial; text-align:center; }
+        input { width: 95%; height: 30px; margin-bottom: 10px; }
+        button { background-color: blue; color: white; border: none; border-radius: 5px; padding: 8px 15px;}
+           #error { color: red; font-weight: bold; }
+           #success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>KLE TECH</h1>
+    <h2>Student Sign Up Form</h2>
+
+    <form id="signupForm">
+        <label for="email">Email</label><br>
+        <input type="text" id="email" placeholder="Enter Email"><br>
+
+        <label for="username">Username</label><br>
+        <input type="text" id="username" placeholder="Enter Username"><br>
+
+        <label for="password">Password</label><br>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="error"></p>
+    <p id="success"></p>
+    <script>
+        document.getElementById("signupForm").addEventListener("submit",function(event) {
+            event.preventDefault();
+            let email = document.getElementById("email").value.trim();
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+            let error = document.getElementById("error");
+            let success = document.getElementById("success");
+
+            error.textContent = "";
+            success.textContent = "";
+
+            if(email === "" || username === "" || password === "") {
+                error.textContent = "All fields are required.";
+            }
+            else if (!email.includes("@")) {
+                error.textContent = "Enter a valid email address.";
+            }
+            else if (password.length < 6) {
+                error.textContent = "Password must contain at least 6 characters.";
+            }
+            else {
+                success.textContent = "Registration successful. Welcome " + username + "!";
+            }
+        });
+    </script>
+</body>
+</html>
